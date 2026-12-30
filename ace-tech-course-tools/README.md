@@ -20,6 +20,10 @@ Course 3 (Volume III); it relies on the books' fixed layout (Georgia body text, 
    Save the ids as `lessons.json` (`{"product": "...", "lessons": {"28": "<lesson id>"}}`).
 5. **Push the lesson pages**: `HL_LOCATION_ID=<id> python3 push_lessons.py lessons.json out/`
 
+## Keep the same work folder
+`figs.json` records each figure by the path pdftohtml wrote it to, so use the same `BOOK_WORK` folder (default
+`/tmp/ace-book-work`) for `upload_figures.py` and `convert_all.py`. A different folder makes figures come out missing.
+
 ## HighLevel API notes
 - The `Version` header must be `v3` for the `/courses/...` endpoints (a date version returns 404).
 - Authentication is a Private Integration token with the `courses.write` and media scopes, in `HL_TOKEN`.
